@@ -3,37 +3,31 @@
 
 # ROT Server
 
-This project provides the reference implementation of a **ROT (Ring of Trust)** SPV server for [CommunityCoins](https://gitlab.com/c4319/wallet).  
-The current implementation is written in PHP (`rot.php`). It provides an **SPV layer itself**, enabling wallets to interact with the blockchain in a decentralized and lightweight way.  
+This repository provides the reference implementation of a ROT
+(Ring of Trust) service for CommunityCoins.
 
-⚠️ A separate **proxy layer** is envisioned for near future release. That proxy will serve as a public relay and directory: listing supported coins, and per coin the available ROT servers (IP, port, and status).
+A ROT service connects to a local full-node Core wallet and maintains the
+indexed blockchain state required by lightweight CommunityCoins wallets.
+The current implementation is written in PHP (`rot.php`) and can run directly
+or as part of a Docker Compose installation.
 
----
+ROT is not a custodial service. Wallet seeds, private keys and transaction
+signing remain inside the user's browser.
 
-## What is Ring of Trust (ROT)?
+## Architecture
 
-The **Ring of Trust (ROT)** is a decentralized architecture for CommunityCoins wallets.  
-Instead of relying on a open accessible central servers, ROT proxies distribute trust across multiple teams and nodes:
+The operational Ring of Trust consists of four cooperating layers:
 
-- Each **coin team** runs one or more ROT proxies. 
-- Anyone that has a running core-wallet can run a ROT server out of loyalty to a coin and its community
-- Proxies act as neutral relays — they do not validate or censor, only serve.  
-- Both wallets and SPV(ROT) servers discover proxies from a central bootstrap list, then operate autonomously.  
-- SPV services must conform strictly to protocol. Misbehaving nodes are warned or excluded.  
+1. **Wallet** – derives addresses, constructs and signs transactions locally.
+2. **Proxy** – provides the public HTTPS endpoint used by browser wallets.
+3. **ROT service** – supplies indexed coin state and transaction services.
+4. **Core wallet** – provides access to the coin's blockchain and peer network.
 
-ROT separates **coin governance** (teams, proxies) from **service provision** (SPV nodes).  
-This ensures no single point of failure and keeps wallet UX simple for end-users.
+The normal request path is:
 
----
-
-## Documentation
-
-Additional background and design documents can be found in the [`/docs`](./docs) directory:
-
-- [Motivation](./docs/motivation.md) – why ROT is needed, including ecosystem challenges (declining nodes, lack of incentives, browser restrictions).  
-- [Considerations](./docs/considerations.md) – design choices and trade-offs in the ROT architecture.  
-
----
+```text
+Browser wallet → HTTPS proxy → ROT service → Core wallet---
+```
 
 ## Further Reading
 
@@ -42,21 +36,6 @@ Three articles further motivate design choices for the ROT implementation:
 - [Why We Choose Legacy](https://medium.com/@support_4739/why-we-choose-legacy-3376b8f9415c)  
 - [Rethinking SPV](https://medium.com/@support_4739/rethinking-spv-toward-a-stateless-peer-verified-backend-layer-for-blockchain-light-clients-7fd5e2906601)  
 - [Enhanced Stateless, Poll-Optimized Light Client Network Architecture: A Technical Analysis](https://medium.com/@support_4739/title-enhanced-stateless-poll-optimized-light-client-network-architecture-a-technical-analysis-9f54243e71f5)  
-
----
-
-## Status
-
-**second release (v0.2)**. 
-Accomodated to serve in a zero-touch docker compose setup (service rot:) using environment variables : [e-Gulden example](https://git.communitycoins.org/Rings-Of-Trust/e-gulden/src/branch/master/docker-compose.yml)
-
-**first release (v0.1.0)**.  
-**Early stage software** – many features are still **TODO**, and breaking changes are expected.  
-
-The main goal of this release is to:  
-- **Understanding the design** – how ROT structures SPV services and governance.  
-- **Testing the implementation** – teams can already deploy and experiment with `rot.php`.  
-- **Gathering feedback** – insights from early users will guide improvements toward a stable v1.0.0.  
 
 ---
 
