@@ -229,7 +229,8 @@ $coinSpecifications = [
     'RUBTC'=>['versionByte'=>0x00,'unitsPerCoin'=>100000000],
     'FJC'=>['versionByte'=>0x00,'unitsPerCoin'=>100000000],
     'BOLI'=>['versionByte'=>0x00,'unitsPerCoin'=>100000000],
-    'CESC'=>['versionByte'=>0x00,'unitsPerCoin'=>100000000]
+    'CESC'=>['versionByte'=>0x00,'unitsPerCoin'=>100000000],
+    'MAZA'=>['versionByte'=>50,'unitsPerCoin'=>100000000,'rpcBlockVerbosity'=>2,'rpcBlockRepresentation'=>'decoded']
 ];
 function now(){return date('d-m-Y H:i');}
 function L($what){$extra="";if (($what!=".")&&(substr($what,-1)!="\n")){$extra="\n";}file_put_contents(ROOT."rot.log",$what.$extra,FILE_APPEND);echo $what.$extra;}
